@@ -1,0 +1,127 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="360" viewBox="0 0 1280 360" role="img" aria-labelledby="title desc">
+  <title id="title">EdgeGS-SLAM — TensorHub</title>
+  <desc id="desc">EdgeGS-SLAM: real-time 3D Gaussian Splatting SLAM for resource-constrained edge devices, by TensorHub.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#050b16"/>
+      <stop offset="0.52" stop-color="#08182b"/>
+      <stop offset="1" stop-color="#0d2340"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#22d3ee"/>
+      <stop offset="0.55" stop-color="#60a5fa"/>
+      <stop offset="1" stop-color="#a78bfa"/>
+    </linearGradient>
+    <radialGradient id="haloA" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#22d3ee" stop-opacity="0.42"/>
+      <stop offset="0.55" stop-color="#0ea5e9" stop-opacity="0.12"/>
+      <stop offset="1" stop-color="#0ea5e9" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="haloB" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#a78bfa" stop-opacity="0.34"/>
+      <stop offset="0.6" stop-color="#8b5cf6" stop-opacity="0.08"/>
+      <stop offset="1" stop-color="#8b5cf6" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="haloC" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#f0abfc" stop-opacity="0.32"/>
+      <stop offset="1" stop-color="#f0abfc" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="splatCyan" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#a5f3fc"/>
+      <stop offset="0.5" stop-color="#22d3ee"/>
+      <stop offset="1" stop-color="#0284c7"/>
+    </linearGradient>
+    <linearGradient id="splatViolet" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e9d5ff"/>
+      <stop offset="0.5" stop-color="#a78bfa"/>
+      <stop offset="1" stop-color="#6d28d9"/>
+    </linearGradient>
+    <linearGradient id="splatAmber" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fef3c7"/>
+      <stop offset="0.55" stop-color="#fbbf24"/>
+      <stop offset="1" stop-color="#d97706"/>
+    </linearGradient>
+    <filter id="blurLarge" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="22"/>
+    </filter>
+    <filter id="blurSmall" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="4"/>
+    </filter>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#94a3b8" stroke-opacity="0.075" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <rect width="1280" height="360" rx="24" fill="url(#bg)"/>
+  <rect width="1280" height="360" rx="24" fill="url(#grid)"/>
+  <circle cx="1090" cy="92" r="250" fill="url(#haloA)"/>
+  <circle cx="980" cy="286" r="210" fill="url(#haloB)"/>
+  <circle cx="1210" cy="256" r="125" fill="url(#haloC)"/>
+
+  <!-- left: title block -->
+  <rect x="72" y="80" width="4" height="18" rx="2" fill="url(#accent)"/>
+  <text x="88" y="95" fill="#67e8f9" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="16" font-weight="700" letter-spacing="3.2">TENSORHUB · EDGE AI SYSTEMS</text>
+
+  <text x="68" y="196" fill="#f8fafc" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="82" font-weight="800" letter-spacing="-2.5">Edge<tspan fill="#67e8f9">GS-SLAM</tspan></text>
+
+  <text x="72" y="239" fill="#cbd5e1" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="21" font-weight="400" letter-spacing="0.2">Real-time 3DGS-SLAM for resource-constrained edge devices</text>
+
+  <g font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="700" letter-spacing="2.2" fill="#7dd3fc">
+    <text x="72" y="303">LEARN</text>
+    <circle cx="148" cy="298" r="2.5" fill="#38bdf8" opacity="0.8"/>
+    <text x="164" y="303">REPRODUCE</text>
+    <circle cx="274" cy="298" r="2.5" fill="#60a5fa" opacity="0.8"/>
+    <text x="290" y="303">MEASURE</text>
+    <circle cx="378" cy="298" r="2.5" fill="#818cf8" opacity="0.8"/>
+    <text x="394" y="303">OPTIMIZE</text>
+  </g>
+
+  <text x="72" y="333" fill="#64748b" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12" letter-spacing="0.6">Perception  ×  Geometry  ×  Systems  ×  Hardware</text>
+
+  <!-- right: abstract gaussian splat cluster + geometry -->
+  <g transform="translate(1052 172)">
+    <g filter="url(#blurLarge)" opacity="0.8">
+      <ellipse cx="-58" cy="-32" rx="80" ry="28" fill="#22d3ee" opacity="0.45" transform="rotate(-28 -58 -32)"/>
+      <ellipse cx="54" cy="-58" rx="58" ry="24" fill="#a78bfa" opacity="0.5" transform="rotate(24 54 -58)"/>
+      <ellipse cx="62" cy="46" rx="80" ry="28" fill="#38bdf8" opacity="0.38" transform="rotate(-20 62 46)"/>
+      <ellipse cx="-10" cy="80" rx="55" ry="20" fill="#f0abfc" opacity="0.4" transform="rotate(12 -10 80)"/>
+    </g>
+
+    <g stroke="#7dd3fc" fill="none" stroke-width="1">
+      <path d="M -106 14 L -32 -74 L 34 4 L 106 -30 L 118 50 L 40 86 L -24 54 Z" stroke-opacity="0.42"/>
+      <path d="M -106 14 L 34 4 L 40 86 M -32 -74 L 106 -30 M 34 4 L 118 50 M -24 54 L 34 4 L 106 -30" stroke-opacity="0.28"/>
+      <path d="M -142 88 Q -48 128 28 90 T 158 88" stroke="#38bdf8" stroke-opacity="0.26" stroke-dasharray="3 7"/>
+      <path d="M -128 -96 Q -36 -130 44 -90 T 150 -94" stroke="#a78bfa" stroke-opacity="0.26" stroke-dasharray="3 7"/>
+    </g>
+
+    <g filter="url(#blurSmall)" opacity="0.95">
+      <ellipse cx="-72" cy="-38" rx="58" ry="20" fill="url(#splatCyan)" opacity="0.8" transform="rotate(-26 -72 -38)"/>
+      <ellipse cx="36" cy="-64" rx="46" ry="17" fill="url(#splatViolet)" opacity="0.84" transform="rotate(28 36 -64)"/>
+      <ellipse cx="82" cy="12" rx="51" ry="17" fill="url(#splatCyan)" opacity="0.72" transform="rotate(-12 82 12)"/>
+      <ellipse cx="-30" cy="24" rx="44" ry="14" fill="url(#splatViolet)" opacity="0.78" transform="rotate(18 -30 24)"/>
+      <ellipse cx="48" cy="66" rx="53" ry="16" fill="url(#splatCyan)" opacity="0.76" transform="rotate(-22 48 66)"/>
+      <ellipse cx="-84" cy="52" rx="28" ry="10" fill="url(#splatAmber)" opacity="0.78" transform="rotate(16 -84 52)"/>
+      <ellipse cx="-8" cy="-26" rx="25" ry="9" fill="url(#splatAmber)" opacity="0.68" transform="rotate(-8 -8 -26)"/>
+    </g>
+
+    <g fill="#e0f2fe">
+      <circle cx="-106" cy="14" r="3.5" opacity="0.9"/>
+      <circle cx="-32" cy="-74" r="4.5" opacity="0.95"/>
+      <circle cx="34" cy="4" r="4" opacity="0.9"/>
+      <circle cx="106" cy="-30" r="3.5" opacity="0.9"/>
+      <circle cx="118" cy="50" r="3" opacity="0.8"/>
+      <circle cx="40" cy="86" r="4" opacity="0.9"/>
+      <circle cx="-24" cy="54" r="3" opacity="0.8"/>
+    </g>
+    <g fill="#f0abfc">
+      <circle cx="-46" cy="-88" r="2" opacity="0.7"/>
+      <circle cx="132" cy="-58" r="2" opacity="0.55"/>
+      <circle cx="144" cy="82" r="1.8" opacity="0.6"/>
+      <circle cx="-136" cy="-48" r="1.8" opacity="0.6"/>
+      <circle cx="-128" cy="92" r="2" opacity="0.55"/>
+    </g>
+  </g>
+
+  <!-- subtle bottom accent -->
+  <rect x="72" y="352" width="1136" height="1" fill="url(#accent)" opacity="0.35"/>
+</svg>

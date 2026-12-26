@@ -1,0 +1,1 @@
+experiment_id,date,stage,method,hardware,power_mode,scene,resolution,psnr,ssim,lpips,ate_rmse,rpe_trans,rpe_rot,fps_mean,frame_ms_p50,frame_ms_p95,peak_mem_mb,map_size_mb,power_w,temp_c,notes
