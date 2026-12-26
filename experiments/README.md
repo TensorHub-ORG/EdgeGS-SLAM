@@ -17,14 +17,14 @@
 - **先写假设，再跑实验**：假设要可证伪，避免“跑完看看结果再说”。
 - **一次只改一个变量**；对照实验使用同一份数据、分辨率、硬件和功耗模式。
 - **大文件不入库**：数据集、权重、`.ply`、`.nsys-rep`、`.ncu-rep`、视频放到仓库外或由 `.gitignore` 排除，记录中写清路径与生成命令。
-- **失败也要记**：失败原因和排查过程往往是最有价值的部分。
+- **失败也要记**：失败原因和排查过程也要写进实验记录。
 - **可复现**：精确命令、配置、代码版本，以及必要的硬件/版本元数据（GPU/Orin 型号、显存、功耗模式、驱动、CUDA、PyTorch、cuDNN、JetPack/CANN 等）必须齐全；不要写个人绝对路径、用户名或设备序列号。
 - **汇总**：可跨实验比较的指标填到 [benchmarks/results.csv](../benchmarks/results.csv)。
 
 ## 建议的目录结构
 
 ```text
-experiments/005-compression-smoke-test/
+experiments/006-compression-quantization-smoke/
 ├── README.md          # 实验记录（由 TEMPLATE.md 填写）
 ├── configs/           # 本次实验的配置（如 yaml/args）
 ├── logs/              # 控制台输出摘要、命令历史
@@ -33,13 +33,14 @@ experiments/005-compression-smoke-test/
 
 ## 命名示例
 
-- `000-env-baseline`
 - `001-orb-slam3-tum-fr1-xyz`
 - `002-3dgs-selfcapture-desk`
 - `003-pose-to-3dgs-conversion`
 - `004-nsight-first-look`
-- `005-lightgaussian-smoke`
-- `006-m0-report`
+- `005-cpp-threads`
+- `006-compression-quantization-smoke`
+- `007-tools-basics`
+- `008-m0-report`
 
 ## 实验模板字段
 
