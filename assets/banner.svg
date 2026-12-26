@@ -66,17 +66,9 @@
 
   <text x="72" y="239" fill="#cbd5e1" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="21" font-weight="400" letter-spacing="0.2">Real-time 3DGS-SLAM for resource-constrained edge devices</text>
 
-  <g font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="700" letter-spacing="2.2" fill="#7dd3fc">
-    <text x="72" y="303">LEARN</text>
-    <circle cx="148" cy="298" r="2.5" fill="#38bdf8" opacity="0.8"/>
-    <text x="164" y="303">REPRODUCE</text>
-    <circle cx="274" cy="298" r="2.5" fill="#60a5fa" opacity="0.8"/>
-    <text x="290" y="303">MEASURE</text>
-    <circle cx="378" cy="298" r="2.5" fill="#818cf8" opacity="0.8"/>
-    <text x="394" y="303">OPTIMIZE</text>
-  </g>
+  <text x="72" y="303" fill="#7dd3fc" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="700" letter-spacing="1.6">SLAM · 3DGS · CUDA · TENSORRT · JETSON</text>
 
-  <text x="72" y="333" fill="#64748b" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12" letter-spacing="0.6">Perception  ×  Geometry  ×  Systems  ×  Hardware</text>
+  <text x="72" y="333" fill="#64748b" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12" letter-spacing="0.6">RGB-D / Mono + IMU  ·  Edge Inference  ·  Performance Profiling</text>
 
   <!-- right: abstract gaussian splat cluster + geometry -->
   <g transform="translate(1052 172)">

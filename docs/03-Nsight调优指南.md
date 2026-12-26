@@ -1,6 +1,6 @@
-# Nsight 调优指南：从会点到能定位瓶颈
+# Nsight 调优指南：工具操作与瓶颈定位
 
-> Nsight 不是一个软件，而是一组工具的集合。在这个项目里，**nsys 用来看全局，ncu 用来看单个 kernel，compute-sanitizer/cuda-gdb 用来保证正确性**。别把它们当按钮课，要和自己的 kernel、自己的时间线绑定。
+> Nsight 是一组工具的集合。在这个项目里，**nsys 用来看全局，ncu 用来看单个 kernel，compute-sanitizer/cuda-gdb 用来保证正确性**。这些工具需要结合自己的 kernel 和时间线反复使用。
 
 ## 1. 工具地图：先学哪些
 
@@ -15,7 +15,7 @@
 | **trtexec / Polygraphy** | TensorRT 推理计时、层剖析、ONNX 解析 | 有 TensorRT 模型之后 | ★★★★☆ 阶段 4 再学 |
 | **jtop / tegrastats** | Jetson 功耗、温度、频率、内存 | M1 上板后每轮实验都看 | ★★★★★ 上板必会 |
 
-> 不要混淆：nsys/ncu 是 profiling/analysis 工具，不是传统意义 debugger；查内存错误用 compute-sanitizer，查设备端断点用 cuda-gdb。
+> 注意区分：nsys/ncu 属于 profiling/analysis 工具；检查内存错误用 compute-sanitizer，调试设备端断点用 cuda-gdb。
 
 ## 2. 官方与实战资料
 
@@ -152,12 +152,12 @@ torch.profiler.profile(activities=[ProfilerActivity.CPU, ProfilerActivity.CUDA])
 ## 6. 坑与注意事项
 
 1. **ncu 不能用来测真实端到端延迟**：它会 replay kernel 多次，且可能锁频/改变缓存状态。真实延迟用 nsys 时间线、CUDA Event 或整机基准测。
-2. **先保证有足够样本**：每个配置至少 warmup 5—10 次，正式测 20—50 帧或 3 次完整运行，报告中位数和 p95，而非单次最好值。
+2. **先保证有足够样本**：每个配置至少 warmup 5—10 次，正式测 20—50 帧或 3 次完整运行，报告中位数和 p95，避免只取单次最好值。
 3. **权限问题**：云 GPU/容器/部分虚拟机可能没有 GPU 性能计数器权限（ncu 报错 `ERR_NVGPUCTRPERM` 之类）。认真学 profiling 优先本地 RTX 或允许计数器的裸机环境。
 4. **Jetson 平台差异**：nsys 一般最稳；ncu 可用但部分能力（如 Orin 上锁频）受限；功耗、频率、温度用 `jtop`/`tegrastats` 同步记录，性能要在固定功耗模式下比较。
 5. **固定变量**：同一个 GPU、驱动、功耗模式、输入大小、batch、预热、显示开关；否则前后数字没意义。
 6. **一次改一个东西**：同时换 tile 大小和线程块配置，得到收益也无法归因。
-7. **看端到端，不只看 kernel**：kernel 快 20% 但多了拷贝/同步，整体可能更慢。
+7. **端到端和 kernel 都要看**：kernel 快 20% 但多了拷贝/同步，整体可能更慢。
 8. **ncu 先抓小范围**：不要对几万个 launch 无脑 `--set full`；用 `--launch-skip`、`--launch-count`、kernel 名或 NVTX 过滤。
 9. **记录版本**：nsys/ncu/driver/CUDA/PyTorch 版本会影响可用指标，实验记录中写清楚。
 
@@ -184,6 +184,6 @@ python scripts/check_env.py --out env.local.md
 
 - 能用 nsys 时间线指出一个“GPU 空闲但 CPU 很忙”或“GPU 忙但吞吐低”的片段，并解释原因；
 - 能用 ncu 判断某 kernel 是 occupancy 受限、访存受限、指令受限还是同步等待；
-- 能解释为什么一个改动让 kernel 变快/变慢，而不是只报数字；
+- 能解释一个改动为什么让 kernel 变快或变慢，并说明依据；
 - 能在 30 分钟内把一个陌生 PyTorch/CUDA 脚本的 Top 5 热点和大致瓶颈列出来；
 - 知道 ncu 测出的数字为什么不能直接当端到端延迟。

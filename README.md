@@ -11,25 +11,25 @@
 
 <p align="center">
   <b>面向资源受限设备的实时 3DGS-SLAM</b><br />
-  <sub>Learn · Reproduce · Measure · Optimize</sub>
+  <sub>TensorHub · 端侧 AI 系统学习项目</sub>
 </p>
 
 ---
 
-**EdgeGS-SLAM** 是 [TensorHub](TEAM.md) 团队的开源学习与工程实践项目。我们不满足于“把开源仓库跑通”，而是从第一性原理出发，建立一条可测量、可复现、可优化的**端侧空间智能流水线**：贯通视觉 SLAM 的位姿、3D Gaussian Splatting 的重建与渲染，以及 CUDA/TensorRT 的推理优化，最终在 Jetson 级设备上回答三个问题——**跑得动吗？质量如何？代价是多少？**
+**EdgeGS-SLAM** 是 [TensorHub](TEAM.md) 团队的开源学习项目。目标是在 Jetson 级设备上跑通从相机输入到 3DGS 建图、渲染的流程，并基于真实硬件数据做推理与渲染优化。项目从复现公开基线开始，再选择具体问题做分析和改进，实验过程与结果都记录在仓库中。
 
 > [!NOTE]
 > **当前状态：`v0.1.0-planning` · 规划阶段**  
 > 学习路线、12 周计划、评测规范与跨平台环境自检脚本已就绪；代码实现将从 **M0 · 桌面基线** 开始。TensorHub 成员请从 [TEAM.md](TEAM.md) 的新成员指南开始。
 
-## 为什么是 EdgeGS-SLAM
+## 项目范围
 
-| 维度 | 我们的做法 |
+| 方面 | 具体内容 |
 |---|---|
-| **真实端侧约束** | 不只看桌面 GPU 的 FPS，而是在端侧设备上同时测量延迟、p95、内存、功耗与热降频 |
-| **完整系统链路** | RGB-D/单目 + IMU → SLAM → 3DGS → 压缩/LOD → CUDA/TensorRT → Jetson/国产卡，每一层都能量化 |
-| **工程与研究并重** | 复现强基线（Photo-SLAM、LightGaussian、Mobile-GS 等），再在真实瓶颈上做一个可归因的改进 |
-| **可复现的团队学习** | 实验模板、基准表、论文笔记模板、环境自检；每个数字都带硬件、版本、配置与命令 |
+| **运行条件** | 以 Jetson 级设备为最终目标，同时记录开发机或云 GPU 上的结果；关注延迟、p95、内存、功耗和热降频 |
+| **处理流程** | RGB-D 或单目 + IMU 输入 → SLAM 位姿 → 3DGS 训练与渲染 → 压缩/LOD → CUDA/TensorRT 部署 |
+| **优化问题** | 复现 Photo-SLAM、LightGaussian、Mobile-GS 等工作，在具体瓶颈上选一个改进点，做消融和对比 |
+| **实验记录** | 每次实验保留硬件、版本、配置、命令和结果，方便复核和他人复用 |
 
 ## 系统架构
 
@@ -39,8 +39,8 @@ flowchart LR
     B --> C["3DGS 建图<br/>gsplat · nerfstudio"]
     C --> D["地图压缩<br/>剪枝 · LOD · 量化"]
     D --> E["端侧推理与渲染<br/>CUDA · TensorRT · Jetson"]
-    E --> F["可复现评测<br/>质量 · 延迟 · 内存 · 功耗"]
-    E -.->|profiling 驱动优化| C
+    E --> F["评测<br/>质量 · 延迟 · 内存 · 功耗"]
+    E -.->|profiling 结果| C
 ```
 
 ## 路线图
@@ -52,29 +52,29 @@ flowchart LR
 | **M2 · Deep Optimization** | 选一个方向做深：压缩/预算分配、功耗感知 LOD/CUDA、增量建图或异构卸载 | 同质量下的 FPS/内存/功耗提升、ncu 证据、消融实验 | `Planned` |
 | **M3 · Extension & Release** | 可选国产卡卸载或小世界模型；整理开源与作品集 | 对比报告、技术博客、开源 release | `Planned` |
 
-> 所有数字均待实测，由实验记录产生——这里没有“预计可达”的漂亮数字。详细周计划见 [里程碑与 12 周计划](docs/01-里程碑与12周计划.md)。
+> 目前尚无实测结果。所有数字以实验记录和结果表为准；引用论文中的报告值时会单独注明来源。详细周计划见 [里程碑与 12 周计划](docs/01-里程碑与12周计划.md)。
 
-## 能力地图
+## 涉及的知识与技能
 
-| 层次 | 你会练到什么 | 最终落到哪里 |
+| 层次 | 学习内容 | 在项目中的用途 |
 |---|---|---|
-| **视觉与几何** | 相机模型、多视图几何、SLAM、3DGS | 位姿跟踪、新视角渲染、ATE/PSNR 评测 |
-| **端侧推理** | 量化、剪枝、蒸馏、TensorRT、ONNX | 轻量前端、压缩/LOD、端到端延迟与功耗 |
-| **CUDA 与性能** | kernel、nsys、ncu、compute-sanitizer | rasterizer/排序/混合优化、可归因性能报告 |
-| **硬件与系统** | GPU/NPU 架构、内存层次、功耗/热、异构流水线 | Jetson Orin、RKNN/Ascend/MUSA 对比 |
+| **视觉与几何** | 相机模型、多视图几何、SLAM、3DGS | 位姿跟踪、新视角渲染、ATE 与 PSNR 评测 |
+| **端侧推理** | 量化、剪枝、蒸馏、TensorRT、ONNX | 轻量前端、压缩/LOD、延迟与功耗测量 |
+| **CUDA 与性能** | kernel、nsys、ncu、compute-sanitizer | rasterizer、排序、混合阶段优化与性能分析 |
+| **硬件与系统** | GPU/NPU 架构、内存层次、功耗与散热、异构流水线 | Jetson Orin、RKNN/Ascend/MUSA 对比实验 |
 
 ## 学习路径与文档
 
 | 文档 | 内容 |
 |---|---|
-| [学习地图](docs/00-学习地图.md) | 端侧视觉的四层能力模型与分阶段学习路线 |
+| [学习地图](docs/00-学习地图.md) | 端侧视觉涉及的四类能力与分阶段学习路线 |
 | [12 周计划](docs/01-里程碑与12周计划.md) | 逐周任务、M0—M3 验收标准与时间盒 |
 | [资源清单](docs/02-资源清单.md) | 课程、开源项目、数据集、Nsight 与前沿论文 |
 | [Nsight 调优指南](docs/03-Nsight调优指南.md) | nsys/ncu 的学习顺序、练习、指标与命令速查 |
 | [论文阅读与端侧优化](docs/04-论文阅读与端侧优化.md) | 论文地图、阅读工作流、M2 候选贡献方向 |
-| [硬件与实验环境](docs/05-硬件与实验环境.md) | 多机器环境约定、依赖版本坑、硬件采购顺序 |
+| [硬件与实验环境](docs/05-硬件与实验环境.md) | 多机器环境约定、常见版本问题、硬件采购顺序 |
 | [实验评测与作品集](docs/06-实验评测与作品集.md) | 指标定义、公平对比、实验规范、面试表达 |
-| [TEAM.md](TEAM.md) | TensorHub 团队定位、工作流与协作约定 |
+| [TEAM.md](TEAM.md) | TensorHub 团队学习目标、工作流与协作约定 |
 
 ## 快速开始
 
@@ -116,10 +116,10 @@ EdgeGS-SLAM/
 3. 用分支 + PR 提交实验记录、代码或文档；大文件不入库，结论以实测为准；
 4. 每 1—2 周做一次短分享：做了什么、数字是什么、卡在哪里、下一步需要谁配合。
 
-欢迎通过 Issue 提供建议或分享复现结果。让我们把**端侧推理、空间智能与软硬协同**做成真正可测量、可复现的工程能力。
+欢迎通过 Issue 提建议或分享复现结果。
 
 ---
 
 <div align="center">
-  <sub>Built with curiosity by <b>TensorHub</b> · License to be decided by the team · 2026</sub>
+  <sub>© 2026 TensorHub · License to be decided by the team</sub>
 </div>
